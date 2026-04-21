@@ -1,0 +1,7 @@
+site_name: DSP 芯片资源教程
+theme:
+  name: material
+
+nav:
+  - 首页: index.md
+  - 第2章 TMS320F28335芯片资源: chapter2.md
