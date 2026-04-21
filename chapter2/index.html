@@ -1,0 +1,711 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="..">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>第2章 TMS320F28335芯片资源 - DSP 芯片资源教程</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#2" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="DSP 芯片资源教程" class="md-header__button md-logo" aria-label="DSP 芯片资源教程" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            DSP 芯片资源教程
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第2章 TMS320F28335芯片资源
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="DSP 芯片资源教程" class="md-nav__button md-logo" aria-label="DSP 芯片资源教程" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    DSP 芯片资源教程
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    首页
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2章 TMS320F28335芯片资源
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第2章 TMS320F28335芯片资源
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tms320f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TMS320F28335芯资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1F28335的封装信息
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2F28335内核主要特点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主要特点如下：
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-dsp2812" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 与DSP2812的性能对比
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4F28335的引脚分布及其引脚功能
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        第 2 章
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#tms320f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        TMS320F28335芯资源
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#21f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1F28335的封装信息
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#22f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2F28335内核主要特点
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        主要特点如下：
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#23-dsp2812" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 与DSP2812的性能对比
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#24f28335" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4F28335的引脚分布及其引脚功能
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+  <h1>第2章 TMS320F28335芯片资源</h1>
+
+<h2 id="2">第 2 章</h2>
+<h2 id="tms320f28335">TMS320F28335芯资源</h2>
+<p>CPU性能的好坏不仅仅取决于主频，需要看其整体架构集成性能、运算能力与指令体系。TMS320C2000系列DSP集微控制器和性能DSP的特点于一身，具有强大的控制和信号处理能力，能够实现复杂的控制算法。TMS320C2000系列DSP片上整合了Flash存储器、快速的A/D转换器、增强的CAN模块、事件管理器、正交编码电路接口及多通道缓冲串口等外设，此种整合使用户能够以很便宜的价格开发高性能数字控制系统。随着制造工艺的成熟，生产规模扩大，芯片价格在不断下降，目前该系列DSP市场占有率非常高，在工业自动化控制、电力电子技术应用、智能化仪器仪表、电机伺服控制方面均有着泛的应用。F283X系列DSP更是在原来F28系列定点DSP的基础上增加了浮点运算内核，保持原有DSP芯片优点的同时，能够更高效地执行复杂的浮点运算，在处理速度、处理精度方面要求较高的领域，比原F28系列DSP有着更的性价比。本章将详细介绍F28335的结构、资源以及性能。</p>
+<h2 id="21f28335">2.1F28335的封装信息</h2>
+<p>F28335芯型号表示如图2.1所，根据芯上的字母能够识别器件的型号、封装、版本等信息，版本信息如表2.1所列。主8</p>
+<p>表2.1版本信息</p>
+<table><tr><td rowspan=1 colspan=1>版本号</td><td rowspan=1 colspan=1>版本信息</td><td rowspan=1 colspan=1>版本ID(0x0833）</td><td rowspan=1 colspan=1>备注</td><td rowspan=1 colspan=1>版本号</td><td rowspan=1 colspan=1>版本信息</td><td rowspan=1 colspan=1>版本ID（0x0833）</td><td rowspan=1 colspan=1>备注</td></tr><tr><td rowspan=1 colspan=1>空白</td><td rowspan=1 colspan=1>0</td><td rowspan=1 colspan=1>0x0000</td><td rowspan=1 colspan=1>TMX</td><td rowspan=1 colspan=1>D</td><td rowspan=1 colspan=1>D</td><td rowspan=1 colspan=1>0x0004</td><td rowspan=1 colspan=1>内部</td></tr><tr><td rowspan=1 colspan=1>A</td><td rowspan=1 colspan=1>A</td><td rowspan=1 colspan=1>0x0001</td><td rowspan=1 colspan=1>TMX</td><td rowspan=1 colspan=1>E</td><td rowspan=1 colspan=1>E</td><td rowspan=1 colspan=1>0x0005</td><td rowspan=1 colspan=1>TMS</td></tr><tr><td rowspan=1 colspan=1>B</td><td rowspan=1 colspan=1>B</td><td rowspan=1 colspan=1>0x0002</td><td rowspan=1 colspan=1>内部</td><td rowspan=1 colspan=1>F</td><td rowspan=1 colspan=1>F</td><td rowspan=1 colspan=1>0x0006</td><td rowspan=1 colspan=1>内部</td></tr><tr><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>C</td><td rowspan=1 colspan=1>0x0003</td><td rowspan=1 colspan=1>TMS/TMP/TMX</td><td rowspan=1 colspan=1>G</td><td rowspan=1 colspan=1>G</td><td rowspan=1 colspan=1>0x0007 高</td><td rowspan=1 colspan=1>TMS</td></tr></table>
+
+<p>在器件型号后边还有串版本信息，通过版本前两位可以进步判断所的芯是合格设备还是实验设备。后边为厂地以及芯具体批次。不</p>
+<p>另外，该系列除了上述标准产品外，还有特殊产品，分别为：</p>
+<p>①SM320F28335-EP(enhancedproduct)：增强产品，产品生产过程控制更加严</p>
+<p><img alt="" src="../images/2cf459fc81a4acb213e31e1eb6b80f5cbb8785806ae6e832fb02492165d3be7b.jpg" /><br />
+具有Flash的DSP，在DEVICE之后若有A符号，表示对Flash内容可加密，如TMS320LC2406A</p>
+<p>图2.1F28335芯片标识信息</p>
+<p>格，工作温度一55～125℃，适合国防、航空及医疗等领域应用。</p>
+<p>②SM320F28335-HT（high-tempreture)：高温产品，陶瓷封装，工作温度一55～220℃，适合严酷环境应用。</p>
+<p>③SMJ320F28335：真正军品产品，通过美军标，陶瓷封装，适合军事、国防应用。</p>
+<p>更具体的信息以及芯片参考价格可以在TI主页www.ti.com搜索，但网站上搜不到军品，更搜不到军品数据手册。</p>
+<h2 id="22f28335">2.2F28335内核主要特点</h2>
+<h2 id="_1"></h2>
+<p>F28335DSP集成了DSP和微控制器的长处，如DSP的主要特征、单周期乘法运算，F28335能够在一个周期内完成32×32位的乘法累加运算，或两个16×16位乘法累加运算，而同样32位的普通单机则需要4个周期以上才能完成；拥有完成64位的数据处理能力，从而使该处理器能够实现更高精度的处理任务。快速的中断响应使F28335能够保护关键的寄存器以及快速（更的中断延时)地响应外部异步事件。F28335有8级带有流线存储器访问的流线保护机制，因此，F28335速运时不需要容量的快速存储器。专门的分跳转（Branch-Iook-ahead)硬件减少了条件指令执的反应时间，条件存储操作更进步提了F28335的性能。</p>
+<p>F28335控制器还具有许多独特的功能，如可在任何内存位置进单周期读、修改、写操作，不仅提供了性能和代码效编程，还提供了许多其他原始指令，一般普通MCU则需要2个以上周期。F28335系列控制器在一个闪存节点上可以提供</p>
+<p>150MIPS的性能，普通单片机与MCU均在30MIPS以下。</p>
+<p>F28335处理器可采用C/C十十编写软件，效率非常高。因此，用户不仅可以应用高级语言编写系统程序，也能够采用C/C十十开发高效的数学算法，甚至可以与MATLAB、LABVIEW等高级语系统接口。F28335系列DSP完成数学算法和系统控制等任务都具有相当高的性能。F2833x浮点控制器设计，让设计人员可以轻松地开发浮点算法，并在符合成本效益的情况下与定点机器无缝结合。与同主频的定点DSPF2812比较，浮点算法速度是其5\~8倍。</p>
+<p>下面为TMS320F28335型号的处理器主要资源：</p>
+<p>①32位浮点DSP，主频是150MHz，方便电机控制、电力设备控制及工业控制等。</p>
+<p>②片上存储器：FLASH：256K×16位；SRAM：34K×16位；BOOTROM：8K×16位;OPTROM:2KX16位。其中FLASH、OPTROM受口令保护，可以保护用户程序。</p>
+<p>③片上外设：PWM：18路；HRPWM:6路;CAP：6路;QEP:2通道；ADC：2×8通道，12位，80ns转换时间,0\~3V输入量程;SCI:3通道；MCBPS:2通道;CAN：2通道;SPI：一通道； $\mathbf { I } ^ { 2 } { \mathrm { C } } :$ 一通道；外部存储器扩展接口：XINTF；通用输人/输出I/O：88；看门狗电路。</p>
+<h2 id="_2">主要特点如下：</h2>
+<p>①F28335的CPU时钟电路可以有两种提供方式，一种是在XCLKIN引脚提供一定频率的时钟信号；另一种是在X1和X2两个引脚间连接一个晶体，配合内部的振荡电路，产生时钟源。此时钟源可以经过内部的PLL锁相环电路进倍频以及分频后，提供给28335的CPU核。CPU核接受的时钟最高频率可以达到150MHz。CPU内核指令周期为6.67ns;内核电压为1.9V，I/O引脚电压为3.3V。</p>
+<p>②F28335为哈佛结构的DSP，在逻辑上有4MX16位的程序空间和4MX16位的数据空间，物理上将程序空间和数据空间统一成一个4MX16位的空间。F28335片内共有34KX16位单周期单次访问随机存储器SARAM，分成10个块，分别为M0、M1、L0～L7。M0和M1块SARAM的大小均为1KX16位，当复位后，堆栈指针指向M1块的起始地址，堆栈指针向上生长。M0和M1段都可以映射到程序区和数据区。L0～L7块SARAM的大小均为4KX16位，既可映射到程序空间，也可映射到数据空间，其中L0～L3可映射到两块不同的地址空间并且受片上FLASH中的密码保护，以免存在上面的程序或数据，被他人非法复制。F28335片上有256KX16位嵌式FLASH存储器和1KX16位次可编程EEPROM存储器，均受上Flash中的密码保护。FLASH存储器由8个32KX16位扇区组成，用户可以对其中任何个扇区进擦除、编程和校验，而其他扇区不变。但是，不能在其中一个扇区上执程序来擦除和编程其他的扇区。</p>
+<p>③F28335中有6组互补对称的脉宽调制PWM，每组中包换两路PWM，分别为</p>
+<p>PWMxA和PWMxB。每一组中都有7个单元：时基模块TB、计数比较模块CC、动作模块AQ、死区产生模块DB、PWM斩波模块PC、错误联防模块TZ、事件触发模块ET。为了PWM精度考虑，TI还设计了HRPWM，即每一组的PWMxA都可以配置为高精度PWM。</p>
+<p>④F28335中有6组增强型捕获单元CAP，CAP模块应用定时器实现事件捕获功能，主要应用在速度测量、脉冲序列周期等方面。并且每一路CAP单元还可以通过软件配置为APWM，由于CAP单元的时基计数器为32位，所以APWM的时基计数器也是32位，这样APWM可以产生更低频率的PWM。</p>
+<p>⑤F28335中有2组增强型正交编码单元QEP。正交编码脉冲是两个频率变化且正交(即相位相差90°）的脉冲，当它由电机轴上的光电编码器产时，电机的旋转方向可通过检测两个脉冲序列中的哪一列先到达来确定，角位置和转速可由脉冲频率（即齿脉冲或圈脉冲）来决定。</p>
+<p>⑥F28335上有个12位A/D转换器，其前端为2个8选多路切换器和2路同时采样/保持器，构成16个模拟输入通道，模拟通道的切换由硬件自动控制，并将各模拟通道的转换结果顺序存入16个结果寄存器中。|</p>
+<p>⑦F28335中有3组SCI异步串口，也就是通常所说的UART。SCI模块支持在CPU和其他异步外设之间的数字通信。SCI的串口接收和发送均为双缓冲，接收和发送都有独的使能和中断位。在全双工模式下，两者可以独立或同步运。为了确保数据的完整性，SCI模块检查接收数据的断点、校验位和帧错误。</p>
+<p>SCI特点：</p>
+<p>外部引脚：2个SCI发送引脚：SCITXDSCI接收引脚：SCIRXD。</p>
+<p>波特率可编程：有64K种设置当 $\mathrm { B R R } \neq 0$ 时：波特率=LSRCLK÷（（BRR+1)×8);当BRR=0时波特率=LSPCLK÷16。</p>
+<p>数据格式：一个开始位，1～8个数据位，奇校验/偶检验/无校验可选，一或两个停止位。</p>
+<p>4个错误检测标志：校验，溢出，帧和断点检测。</p>
+<p>全双工和半双工模式双缓冲接收和发送。</p>
+<p>串口数据发送和接收过程可以通过中断方式或查寻方式。</p>
+<p>⑧F28335上有两个多通道缓冲型同步串口McBSP。McBSP是MultichannelBufferedSerialPort的缩写，即多通道缓冲型串行接口，是一种多功能的同步串行接口，具有很强的可编程能力，可以配置为多种同步串口标准，直接与各种器件高速</p>
+<p>T1/E1标准：通信器件。</p>
+<p>MVIP和ST-BUS标准：通信器件。</p>
+<p>$\mathrm { I O M } - 2$ 标准：ISDN器件。</p>
+<p>AC97标准：PCAudio Codec器件。</p>
+<p>IIS标准：Codec器件。</p>
+<p>》SPI：串行A/D、D/A，串行存储器等器件。</p>
+<p>F28335上有两个增强型CAN总线控制器，符合CAN2.0B协议。CAN是一种多主总线，通信介质可以是双绞线、同轴电缆或光导纤维。通信速率可达1Mbps。CAN总线通信接口中集成了CAN协议的物理层和数据链路层功能，可完成对通信数据的成帧处理，包括位填充、数据块编码、循环冗余检验、优先级判别等项工作。</p>
+<p>CAN特点如下：</p>
+<p>a.符合CAN2.0 协议。</p>
+<p>b.数据传输率高达1Mbps。</p>
+<p>c.32个邮箱，每个支持以下特点：</p>
+<p>可配置成接收和发送。</p>
+<p>》可配置成标准或扩展的标识。</p>
+<p>》可编程接收屏蔽。</p>
+<p>》支持数据和远帧。</p>
+<p>》数据长度08字节。</p>
+<p>在接收或发送信息时，使用32位的时间标志。</p>
+<p>新信息的接收保护。</p>
+<p>》发送信息的动态优先级。</p>
+<p>》带有两级中断的中断配置。</p>
+<p>发送和接收操作时，可发出超时警报。</p>
+<p>d.低功耗模式。</p>
+<p>e.可编程设定的总线激活。</p>
+<p>f.远方请求信息的自动答复。</p>
+<p>g.无裁决或错误时，数据帧自动重新发送。</p>
+<p>h.32位的本地网络时间计数器同步于指定的信息。</p>
+<p>i，支持自测模式。</p>
+<p>F28335有一通道的SPI接口。SPI是一个高速同步的串行输入/输出口，通信速率和通信数据长度都是可以编程的，DSP可以采用SPI接口同外设或其他处理器实现通信。串外设接口主要应用于系统扩展显示驱动器、ADC以及日历时钟等器件，也可以采用主/从模式实现多处理器间的数据交换。</p>
+<p>F2833x的SPI有如下特点：</p>
+<p>a.4个外部引脚：SPISOMI：SPI从输出/主输引脚。SPISIMO：SPI从输入/主输出引脚。SPISTE:SPI从发送使能引脚。SPICLK：SPI串时钟引脚。</p>
+<p>b.2种工作方式：主和从工作方式。</p>
+<p>c.波特率：125种可编程波特率。</p>
+<p>d.数据字长：可编程的1～16个数据长度。</p>
+<p>e.4种时钟模式(由时钟极性和时钟相应控制）。</p>
+<p>f.无相位延时的下降沿;SPICLK为高电平有效。在SPICLK信号的下降沿发送数据，在SPICLK信号的上升沿接收数据。</p>
+<p>g.有相位延时的下降沿：SPICLK为高电平有效。在SPICLK信号的下降沿之前的半个周期发送数据，在SPICLK信号的下降沿接收数据。</p>
+<p>h．相位延迟的上升沿：SPICLK为低电平有效。在SPICLK信号的上升沿发送数据，在SPICLK信号的下降沿接收数据。</p>
+<p>i．有相位延迟的上升沿：SPICLK为低电平有效。在SPICLK信号的下降沿之前的半个周期发送数据，而在SPICLK信号的上升沿接收数据。</p>
+<p>j．接收和发送可同时操作（可以通过软件屏蔽发送功能）。</p>
+<p>k.通过中断或查询式实现发送和接收操作。</p>
+<p>1.9个SPI模块控制寄存器。</p>
+<p>m，增强特点：16级发送/接收FIFO。延时发送控制。</p>
+<p>①F28335上有一个I²C同步串口。I²C(Inter-IntegratedCircuit)总线是一种由NXP公司开发的两线式串总线，用于连接微控制器及其外围设备。它是由数据线SDA和时钟SCL构成的串总线，可发送和接收数据。F28335包含一个I²C主从兼容的串行接口模块。I²C特点如下：兼容Philips I²CSpecificationRevision2.1(2000年1月）；最大传输速率可达400kbps；噪声滤波，可以滤除50ns的噪声；7位和10位地址模式；一个16bit接收FIFO和一个16bit发送FIFO;主从功能I²C引脚描述： ${ \mathrm { S C L } } { \mathrm { } } { \mathrm { } } { \mathrm { } } { \mathrm { } } { \mathrm { } } { \mathrm { } } { \mathrm { T } } { \mathrm { } } { \mathrm { C } } { \mathrm { } }$ 时钟SDA：I²C数据。</p>
+<p>F28335的外部存储器接口包括：20位地址线，16（最大32）位数据线，3个片选控制线及读/写控制线。这3个选线映射到3个存储区域，Zone0、Zone6和Zone7。这3个存储器可分别设置不同的等待周期。</p>
+<p>③F28335一共有88个通用输/输出接口，也就是常说的 ${ \mathrm { G P I O } } _ { \circ }$ 此88个GPIO都可以通过软件配置为特殊功能或者通输输出接。而且GPIO0～GPIO63可以通过外部中断寄存器配置为外部中断功能，即当某一个GPIO外部中断使能的时候，外部电平发生变化时，此引脚可以触发中断。</p>
+<p>F28335有6通道的DMA处理器，大大改进了大规模数据传输的效率。</p>
+<h2 id="23-dsp2812">2.3 与DSP2812的性能对比</h2>
+<p>当前C2000系列DSP以2812与28335应最，两者主要性能对如表2.2所列。</p>
+<p>表2.2 F28335与F2812的性能对比</p>
+<table><tr><td rowspan=1 colspan=1>性能</td><td rowspan=1 colspan=1>F28335</td><td rowspan=1 colspan=2>F2812</td></tr><tr><td rowspan=1 colspan=1>CpU</td><td rowspan=1 colspan=1>32位定点+单精度浮点单元FPU</td><td rowspan=1 colspan=2>32位定点CPU</td></tr><tr><td rowspan=1 colspan=1>系统频率</td><td rowspan=1 colspan=1>150MHz</td><td rowspan=1 colspan=2>150MHz</td></tr><tr><td rowspan=1 colspan=1>片内FLASH</td><td rowspan=1 colspan=1>256KX16位</td><td rowspan=1 colspan=2>128K×16位</td></tr><tr><td rowspan=1 colspan=1>Boot ROM</td><td rowspan=1 colspan=1>8KX16位</td><td rowspan=1 colspan=2>8K×16位</td></tr><tr><td rowspan=1 colspan=1>OTP</td><td rowspan=1 colspan=1>1K×16位</td><td rowspan=1 colspan=2>1K×16位</td></tr><tr><td rowspan=1 colspan=1>32位CPU定时器</td><td rowspan=1 colspan=1>3个</td><td rowspan=1 colspan=2>3个</td></tr><tr><td rowspan=1 colspan=1>SRAM</td><td rowspan=1 colspan=1>34KX16位</td><td rowspan=1 colspan=2>18K×16位</td></tr><tr><td rowspan=1 colspan=1>128位密码保护</td><td rowspan=1 colspan=1>有</td><td rowspan=1 colspan=2>有</td></tr><tr><td rowspan=1 colspan=1>系统外部接口（XNTF）</td><td rowspan=1 colspan=1>有</td><td rowspan=1 colspan=2>有</td></tr><tr><td rowspan=1 colspan=1>通用1/O口(GPIO)</td><td rowspan=1 colspan=1>88个（可配置4种工作模式）</td><td rowspan=1 colspan=2>56个（可配置2种工作模式）</td></tr><tr><td rowspan=1 colspan=1>ADC</td><td rowspan=1 colspan=1>12位、16通道、12.5MSPS</td><td rowspan=1 colspan=2>12位、16通道、12.5MSPS</td></tr><tr><td rowspan=1 colspan=1>电机控制外设</td><td rowspan=1 colspan=1>ePWM（最多18路，包括6路HRPWM）6路32位eCAP输入（可配置为PWM)2个32位eQEP</td><td rowspan=1 colspan=2>EVAEVB</td></tr><tr><td rowspan=1 colspan=1>SPI</td><td rowspan=1 colspan=1>1个</td><td rowspan=1 colspan=2>1个</td></tr><tr><td rowspan=1 colspan=1>SCI</td><td rowspan=1 colspan=1>3个</td><td rowspan=1 colspan=2>2个</td></tr><tr><td rowspan=1 colspan=1>Ecan</td><td rowspan=1 colspan=1>2个</td><td rowspan=1 colspan=2>1个</td></tr><tr><td rowspan=1 colspan=1>$1²c$</td><td rowspan=1 colspan=1>1个</td><td rowspan=1 colspan=2>无</td></tr><tr><td rowspan=1 colspan=1>」    McBSP/SPI</td><td rowspan=1 colspan=1>2个</td><td rowspan=1 colspan=1>1个</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>外部中断</td><td rowspan=1 colspan=1>8个</td><td rowspan=1 colspan=2>3个</td></tr><tr><td rowspan=1 colspan=1>PIE</td><td rowspan=1 colspan=1>支持58个外设中断</td><td rowspan=1 colspan=1>持45个外设中断</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>DMA</td><td rowspan=1 colspan=1>6个</td><td rowspan=1 colspan=2>无</td></tr></table>
+
+<h2 id="24f28335">2.4F28335的引脚分布及其引脚功能</h2>
+<p>F28335包含多种封装，176引脚PGF/PTP薄型四扁平封装（LQFP)的顶视图如图2.2所。引脚信号说明如表2.3\~表2.9所列。</p>
+<p>表2.3F28335引脚说明—JTAG</p>
+<table><tr><td rowspan=2 colspan=2>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=2>TRST</td><td rowspan=1 colspan=1>78</td><td rowspan=1 colspan=1>M10</td><td rowspan=1 colspan=1>L11</td><td rowspan=1 colspan=1>JTAG测试复位引脚，带有内部下拉电阻，可进行JTAG测试复位。当为高电平时，该引脚是扫描系统获得器件运的控制权。若该引脚悬空或为低电平时，则器件在功能模式下运作，并且测试复位信号被忽略。注意：该引脚是个有效引脚，在器件正常运行期间，该引脚须保持在低电平。该引脚内部有下拉电阻配置，不需要再外接上拉电阻。在高噪声环境中需要外接下拉电阻，该阻值根据调试器设计驱动能力而定，一般为2.2kΩ就能提供足够的保护(I，）</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>TCK</td><td rowspan=1 colspan=1>87</td><td rowspan=1 colspan=1>N12</td><td rowspan=1 colspan=1>M14</td><td rowspan=1 colspan=1>JTAG测试时钟，带有内部上拉功能（I，↑）</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>TMs</td><td rowspan=1 colspan=1>79</td><td rowspan=1 colspan=1>P10</td><td rowspan=1 colspan=1>M12</td><td rowspan=1 colspan=1>测试模式选择端，带有内部上拉电阻器，在TCK上升沿时，串行控制输入被锁存在TAP控制器中（I，↑）</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>TDI</td><td rowspan=1 colspan=1>76</td><td rowspan=1 colspan=1>M9</td><td rowspan=1 colspan=1>N12</td><td rowspan=1 colspan=1>JTAG测试数据输人端，带有内部上拉功能，在TCK上升沿时，TDI被锁存在被选择的寄存器（指令或数据寄存器)中(I，↑)</td></tr><tr><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>TDO</td><td rowspan=1 colspan=1>77</td><td rowspan=1 colspan=1>K9</td><td rowspan=1 colspan=1>N13</td><td rowspan=1 colspan=1>JTAG扫描输出，测试数据输出端。在TCK下降沿时，将被选择的寄存器的内容从TDO移出（O/Z8mA驱动）</td></tr><tr><td rowspan=1 colspan=2>EMUO</td><td rowspan=1 colspan=1>85</td><td rowspan=1 colspan=1>L11</td><td rowspan=1 colspan=1>N7</td><td rowspan=1 colspan=1>仿真引脚O。当TRST为高电平时，该引脚被作为中断输入或中断来自仿真系统，并通过JTAG扫描定义为输入/输出。当该引脚为高电平，而EMU1为低电平时，测试复位引脚TRST上的上升沿会将设备锁存至边界扫描模式(I/O/Z8mA驱动，↑)。注意：建议在该引脚上连接一个外部上拉电阻，这个电阻值根据调试器的驱动力确定，一般取2.2~4.7kΩ之间</td></tr><tr><td rowspan=1 colspan=2>EMU1</td><td rowspan=1 colspan=1>86</td><td rowspan=1 colspan=1>P12</td><td rowspan=1 colspan=1>脚EP8</td><td rowspan=1 colspan=1>仿真引脚1。当TRST为高电平时，该引脚被作为中断输入或中断来自仿真系统，并通过JTAG扫描定义为输/输出。当该引脚为电平，而EMU1为低电平时，测试复位引脚TRST上的上升沿会将设备锁存至边界扫描模式(1/O/Z8mA驱动，个)。注意：建议在该引脚上连接一个外部上拉电阻，这个电阻值根据调试器的驱动力确定，一般取2.2~4.7kΩ之间。同EMUO</td></tr></table>
+
+<p><img alt="" src="../images/be128ccd54e7dcecad717003bcefa960256766607fb2d930c8e36f40080a0b0d.jpg" /><br />
+图2.2 F28335的176引I脚PGF/PTP薄型四方扁平封装(LQFP)的顶视图</p>
+<p>表2.4F28335引脚说明——FLASH</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>VDD3VFL</td><td rowspan=1 colspan=1>84</td><td rowspan=1 colspan=1>M11</td><td rowspan=1 colspan=1>L9</td><td rowspan=1 colspan=1>FLASH内核电源引脚，3.3V，该引脚应当一直连接在3.3V电源上</td></tr><tr><td rowspan=1 colspan=1>TEST1</td><td rowspan=1 colspan=1>81</td><td rowspan=1 colspan=1>K10</td><td rowspan=1 colspan=1>M7</td><td rowspan=1 colspan=1>测试引脚。Ti保留，使用时必须悬空(1/O)</td></tr><tr><td rowspan=1 colspan=1>TEST2</td><td rowspan=1 colspan=1>82</td><td rowspan=1 colspan=1>P11</td><td rowspan=1 colspan=1>L7</td><td rowspan=1 colspan=1>测试引脚。Ti保留，使用时必须悬空(I/O)</td></tr></table>
+
+<p>表2.5F28335引脚说明——时钟</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>XCLKOUT</td><td rowspan=1 colspan=1>138</td><td rowspan=1 colspan=1>C11</td><td rowspan=1 colspan=1>A10</td><td rowspan=1 colspan=1>时钟输出来自SYSCLKOUT。XCLKOUT与SY-SCLKOUT的频率可以相等，也可以为其1/2或1/4，这是由XTIMCLK[18：16]和在XINTCNF2寄存器中的位2(CLKMODE)控制的。复位时，XCLKOUT=SY-SCLKOUT/4。通过将XINTCNF2[CLKOFF]设定为1,XCLKOUT信号被关闭。与其他GPIO引脚不同，复位时，XCLKOUT不在高阻态（O/Z8mA驱动）</td></tr><tr><td rowspan=1 colspan=1>XCLKIN</td><td rowspan=1 colspan=1>105</td><td rowspan=1 colspan=1>J14</td><td rowspan=1 colspan=1>G13</td><td rowspan=1 colspan=1>外部振荡器输。该引脚是从外部3.3V振荡器获得时钟信号。在此种情况下X1引脚要接GND。如果采用内部晶振/谐振器（或外部1.9V振荡器）提供时钟信号时，该引脚必须接GND</td></tr><tr><td rowspan=1 colspan=1>X1</td><td rowspan=1 colspan=1>104</td><td rowspan=1 colspan=1>J13</td><td rowspan=1 colspan=1>G14</td><td rowspan=1 colspan=1>内部/外部振荡器输入。若采用内部振荡器时，在X1与X2之间要接个英晶体或者陶瓷谐振器。引脚X1可为可为标准的1.9V内核数字电源。一个1。9V外部振荡器可与X1引脚相连，此时XCLKIN引脚必须接地。如果是3.3V的外部振荡器与XCLKIN相连，X1引脚必须接地</td></tr><tr><td rowspan=1 colspan=1>X2</td><td rowspan=1 colspan=1>102</td><td rowspan=1 colspan=1>J11</td><td rowspan=1 colspan=1>H14</td><td rowspan=1 colspan=1>内部振荡器输出，在X1与X2之间要接个英晶体或者陶瓷谐振器。当不用X2引脚时，该脚悬空</td></tr></table>
+
+<p>表2.6F28335引脚说明-复位</p>
+<table><tr><td rowspan="2">名称</td><td colspan="3">引脚编号</td><td rowspan="2">说明</td></tr><tr><td>PGF/PTP</td><td>ZHH/BALL</td><td>ZHH/BALL</td></tr><tr><td rowspan="2">XRS</td><td></td><td></td><td>? 明</td><td>复位脚（输入）和看门狗复位（输出） 复位脚，该引脚使器件复位终止运行。PC指针指向地 址0x3FFFCO。当该引脚为高电平时，程序从PC所指</td></tr><tr><td>80</td><td>L10</td><td>M13</td><td>的位置运行。当看门狗复位时，该引脚为低电平。在 看门狗复位期间，引脚为低电平。看门狗将持续512 个OSCCLK周期（I/OD，个）该引脚的输出缓冲器为带 有内部上拉电阻的开漏缓冲器，建议该引脚由开漏驱 动器驱动</td></tr></table>
+
+<p>表2.7F28335引脚说明——ADC信号</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=4>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>ADCINA7</td><td rowspan=1 colspan=1>35</td><td rowspan=1 colspan=1>K4</td><td rowspan=1 colspan=1>K1</td><td rowspan=11 colspan=2>模/数转换器A的8通道模拟输入(I)</td><td rowspan=4 colspan=1></td><td rowspan=4 colspan=1></td></tr><tr><td rowspan=1 colspan=1>ADCINA6</td><td rowspan=1 colspan=1>36</td><td rowspan=1 colspan=1>J5</td><td rowspan=1 colspan=1>K2</td></tr><tr><td rowspan=1 colspan=1>ADCINA5</td><td rowspan=1 colspan=1>37</td><td rowspan=1 colspan=1>L1</td><td rowspan=1 colspan=1>L1</td></tr><tr><td rowspan=2 colspan=1>ADCINA4</td><td rowspan=2 colspan=1>38</td><td rowspan=2 colspan=1>1.2</td><td rowspan=2 colspan=1>L2</td></tr><tr><td rowspan=2 colspan=1>器A的8通道</td><td rowspan=2 colspan=1>模拟输入(1)</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>ADCINA3</td><td rowspan=2 colspan=1>39</td><td rowspan=2 colspan=1>L3</td><td rowspan=2 colspan=1>L3</td></tr><tr><td rowspan=5 colspan=1></td><td rowspan=2 colspan=1></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>ADCINA2</td><td rowspan=2 colspan=1>40</td><td rowspan=2 colspan=1>M1</td><td rowspan=2 colspan=1>M1</td></tr><tr><td rowspan=3 colspan=1></td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>ADCINA1</td><td rowspan=1 colspan=1>41</td><td rowspan=1 colspan=1>N1</td><td rowspan=1 colspan=1>M2</td></tr><tr><td rowspan=1 colspan=1>ADCINAO</td><td rowspan=1 colspan=1>42</td><td rowspan=1 colspan=1>M3</td><td rowspan=1 colspan=1>M3</td></tr><tr><td rowspan=1 colspan=1>ADCINB7</td><td rowspan=1 colspan=1>53</td><td rowspan=1 colspan=1>K5</td><td rowspan=1 colspan=1>N6</td><td rowspan=6 colspan=3>模/数转换器B的8通道模拟输入(I)</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=1 colspan=1>ADCINB6</td><td rowspan=1 colspan=1>52</td><td rowspan=1 colspan=1>P4</td><td rowspan=1 colspan=1>M6</td></tr><tr><td rowspan=2 colspan=1>ADCINB5</td><td rowspan=2 colspan=1>51</td><td rowspan=2 colspan=1>N4</td><td rowspan=2 colspan=1>N5</td><td></td></tr><tr><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>ADCINB4</td><td rowspan=1 colspan=1>50</td><td rowspan=1 colspan=1>M4</td><td rowspan=1 colspan=1>M5</td></tr><tr><td rowspan=1 colspan=1>ADCINB3</td><td rowspan=1 colspan=1>49</td><td rowspan=1 colspan=1>L4</td><td rowspan=1 colspan=1>N4</td></tr><tr><td rowspan=1 colspan=1>ADCINB2</td><td rowspan=1 colspan=1>48</td><td rowspan=1 colspan=1>P3</td><td rowspan=1 colspan=1>M4</td><td rowspan=3 colspan=4></td></tr><tr><td rowspan=1 colspan=1>ADCINB1</td><td rowspan=1 colspan=1>47</td><td rowspan=1 colspan=1>N3</td><td rowspan=1 colspan=1>N3</td></tr><tr><td rowspan=1 colspan=1>ADCINBO</td><td rowspan=1 colspan=1>46</td><td rowspan=1 colspan=1>$P2$</td><td rowspan=1 colspan=1>P3</td></tr><tr><td rowspan=1 colspan=1>ADCLO</td><td rowspan=1 colspan=1>43</td><td rowspan=1 colspan=1>M2</td><td rowspan=1 colspan=1>N2</td><td rowspan=1 colspan=4>模拟输入的公共地，接到模拟地(I)</td></tr><tr><td rowspan=1 colspan=1>ADCRESEXT</td><td rowspan=1 colspan=1>57</td><td rowspan=1 colspan=1>M5</td><td rowspan=1 colspan=1>P6</td><td rowspan=1 colspan=4>ADC外部偏置电阻，接22kΩ电阻到模拟地</td></tr><tr><td rowspan=1 colspan=1>ADCREFIN</td><td rowspan=1 colspan=1>54</td><td rowspan=1 colspan=1>L5</td><td rowspan=1 colspan=1>P7</td><td rowspan=1 colspan=4>外部参考输(1)</td></tr><tr><td rowspan=1 colspan=1>ADCREFP</td><td rowspan=1 colspan=1>56</td><td rowspan=1 colspan=1>P5 m°</td><td rowspan=1 colspan=1>P5</td><td rowspan=1 colspan=4>ADC参考电压输出。需要在该引脚和模拟地之间接一个低ESR(50mΩ~1.5)的2.2μF陶瓷旁路电阻（O）</td></tr><tr><td rowspan=1 colspan=1>ADCREFM</td><td rowspan=1 colspan=1>53</td><td rowspan=1 colspan=1>15N5</td><td rowspan=1 colspan=1>P4</td><td rowspan=1 colspan=4>ADC参考电压输出。需要在该引脚和模拟地之间接一个低ESR(50m2~1.52)的2.2μF陶瓷旁路电阻（O）</td></tr></table>
+
+<p>表2.8 F28335引脚说明——CPU和输入/输出电源引脚</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>VDDA2</td><td rowspan=1 colspan=1>34</td><td rowspan=1 colspan=1>K2</td><td rowspan=1 colspan=1>K4</td><td rowspan=1 colspan=1>ADC模拟电源</td></tr><tr><td rowspan=1 colspan=1>VSSA2</td><td rowspan=1 colspan=1>33</td><td rowspan=1 colspan=1>K3</td><td rowspan=1 colspan=1>P1</td><td rowspan=1 colspan=1>ADC模拟地</td></tr><tr><td rowspan=1 colspan=1>VDDAIO</td><td rowspan=1 colspan=1>45</td><td rowspan=1 colspan=1>N2</td><td rowspan=1 colspan=1>L5</td><td rowspan=1 colspan=1>模拟1/O电源</td></tr></table>
+
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=2>引脚编号</td><td rowspan=1 colspan=1></td><td rowspan=2 colspan=7>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>VSSAIO</td><td rowspan=1 colspan=1>44</td><td rowspan=1 colspan=1>P1</td><td rowspan=1 colspan=1>N1</td><td rowspan=1 colspan=6>模拟1/O地</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDD2A18</td><td rowspan=1 colspan=1>31</td><td rowspan=1 colspan=1>J4</td><td rowspan=1 colspan=1>K3</td><td rowspan=1 colspan=6>ADC模拟电源</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS1AGND</td><td rowspan=1 colspan=1>32</td><td rowspan=1 colspan=1>K1</td><td rowspan=1 colspan=1>L4</td><td rowspan=1 colspan=6>ADC模拟地</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDD2A18</td><td rowspan=1 colspan=1>59</td><td rowspan=1 colspan=1>M6</td><td rowspan=1 colspan=1>L6</td><td rowspan=1 colspan=6>ADC模拟电源</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS2AGND</td><td rowspan=1 colspan=1>58</td><td rowspan=1 colspan=1>K6</td><td rowspan=1 colspan=1>P2</td><td rowspan=1 colspan=6>ADC模拟地</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDD</td><td rowspan=1 colspan=1>4</td><td rowspan=1 colspan=1>B1</td><td rowspan=1 colspan=1>D4</td><td rowspan=2 colspan=6>y</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>15</td><td rowspan=2 colspan=1>B5</td><td rowspan=2 colspan=1>D5</td></tr><tr><td rowspan=5 colspan=5></td><td rowspan=5 colspan=1></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>23</td><td rowspan=2 colspan=1>B11</td><td rowspan=2 colspan=1>D8</td></tr><tr><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>29</td><td rowspan=2 colspan=1>C8</td><td rowspan=2 colspan=1>D9</td></tr><tr><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDD</td><td rowspan=1 colspan=1>61</td><td rowspan=1 colspan=1>D13</td><td rowspan=1 colspan=1>E11</td><td rowspan=1 colspan=5></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>101</td><td rowspan=2 colspan=1>E9</td><td rowspan=2 colspan=1>F4</td><td rowspan=2 colspan=4></td><td></td><td></td><td></td></tr><tr><td rowspan=1 colspan=3></td><td rowspan=3 colspan=1>CPU和数字电源引脚</td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDD</td><td rowspan=1 colspan=1>109</td><td rowspan=1 colspan=1>F3</td><td rowspan=1 colspan=1>F11</td><td rowspan=2 colspan=5>CPU和数字电源引脚</td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>117</td><td rowspan=2 colspan=1>F13</td><td rowspan=2 colspan=1>H4</td></tr><tr><td rowspan=4 colspan=5></td><td rowspan=4 colspan=1></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>126</td><td rowspan=2 colspan=1>H1</td><td rowspan=2 colspan=1>J4</td></tr><tr><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>139</td><td rowspan=2 colspan=1>H12</td><td rowspan=2 colspan=1>J11</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=5></td><td rowspan=2 colspan=1></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>146</td><td rowspan=2 colspan=1>J2</td><td rowspan=2 colspan=1>K11</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=4 colspan=5></td><td rowspan=4 colspan=1></td><td rowspan=4 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDD</td><td rowspan=2 colspan=1>154</td><td rowspan=2 colspan=1>K14</td><td rowspan=2 colspan=1>L8</td></tr><tr></tr><tr><td rowspan=1 colspan=1>VDD</td><td rowspan=1 colspan=1>167</td><td rowspan=1 colspan=1>N6</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>9</td><td rowspan=1 colspan=1>A4</td><td rowspan=1 colspan=1>A13</td><td rowspan=2 colspan=5></td><td rowspan=2 colspan=1></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VDDIO</td><td rowspan=2 colspan=1>71位</td><td rowspan=2 colspan=1>B10</td><td rowspan=2 colspan=1>B1</td><td rowspan=2 colspan=1></td><td rowspan=1 colspan=3></td></tr><tr><td></td><td rowspan=1 colspan=2></td><td rowspan=1 colspan=1></td><td rowspan=3 colspan=1></td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>93</td><td rowspan=1 colspan=1>E7</td><td rowspan=1 colspan=1>[)D7</td><td rowspan=1 colspan=5></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>107</td><td rowspan=1 colspan=1>E12</td><td rowspan=1 colspan=1>D11</td><td rowspan=1 colspan=5></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>121</td><td rowspan=1 colspan=1>F5</td><td rowspan=1 colspan=1>E4</td><td rowspan=3 colspan=6>1/O数字电源引脚</td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>143</td><td rowspan=1 colspan=1>L8</td><td rowspan=1 colspan=1>G4</td><td rowspan=2 colspan=5></td></tr><tr><td rowspan=2 colspan=1>VDDIO</td><td rowspan=2 colspan=1>159</td><td rowspan=2 colspan=1>H11</td><td rowspan=2 colspan=1>G11</td></tr><tr><td rowspan=3 colspan=8></td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1>170</td><td rowspan=1 colspan=1>N14</td><td rowspan=1 colspan=1>L10</td></tr><tr><td rowspan=1 colspan=1>VDDIO</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>N14</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>3</td><td rowspan=1 colspan=1>A5</td><td rowspan=1 colspan=1>A1</td><td rowspan=5 colspan=6>数字接地引脚</td><td rowspan=5 colspan=1></td></tr><tr><td rowspan=2 colspan=1>VSS</td><td rowspan=2 colspan=1>8</td><td rowspan=2 colspan=1>A10</td><td rowspan=2 colspan=1>A2$</td></tr><tr></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>14</td><td rowspan=1 colspan=1>A11</td><td rowspan=1 colspan=1>A14</td></tr><tr><td rowspan=2 colspan=1>VSS</td><td rowspan=2 colspan=1>22</td><td rowspan=2 colspan=1>B4</td><td rowspan=2 colspan=1>B14</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=2 colspan=6></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>30</td><td rowspan=1 colspan=1>C3</td><td rowspan=1 colspan=1>F6</td></tr></table>
+
+<p>续表2.8</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=3>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>60</td><td rowspan=1 colspan=1>C7</td><td rowspan=1 colspan=1>F^7$</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>70</td><td rowspan=1 colspan=1>C9</td><td rowspan=1 colspan=1>F8</td><td rowspan=2 colspan=1></td><td rowspan=2 colspan=1></td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>83</td><td rowspan=1 colspan=1>D1</td><td rowspan=1 colspan=1>F9</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>92</td><td rowspan=1 colspan=1>D6</td><td rowspan=1 colspan=1>G6</td><td rowspan=1 colspan=2></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>103</td><td rowspan=1 colspan=1>D14</td><td rowspan=1 colspan=1>G7</td><td rowspan=2 colspan=2></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>106</td><td rowspan=1 colspan=1>E8</td><td rowspan=1 colspan=1>G8</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>108</td><td rowspan=1 colspan=1>E14</td><td rowspan=1 colspan=1>G9</td><td rowspan=3 colspan=2></td><td rowspan=3 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>118</td><td rowspan=1 colspan=1>F4</td><td rowspan=1 colspan=1>H6</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>120</td><td rowspan=1 colspan=1>F12</td><td rowspan=1 colspan=1>H7</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>125</td><td rowspan=1 colspan=1>G1</td><td rowspan=1 colspan=1>H8</td><td rowspan=5 colspan=1>数字接地引脚</td><td rowspan=5 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>140</td><td rowspan=1 colspan=1>H10</td><td rowspan=1 colspan=1>H9</td><td rowspan=4 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSs</td><td rowspan=1 colspan=1>144</td><td rowspan=1 colspan=1>H13</td><td rowspan=1 colspan=1>J6</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>147</td><td rowspan=1 colspan=1>J3</td><td rowspan=1 colspan=1>J7</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>155</td><td rowspan=1 colspan=1>J10</td><td rowspan=1 colspan=1>J8</td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>160</td><td rowspan=1 colspan=1>J12</td><td rowspan=1 colspan=1>J9</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>166</td><td rowspan=1 colspan=1>M12</td><td rowspan=1 colspan=1>P13</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>171</td><td rowspan=1 colspan=1>N10M</td><td rowspan=1 colspan=1>P14</td><td rowspan=3 colspan=2></td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1>明</td><td rowspan=1 colspan=1>N11</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>P6</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>VSS</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>P8</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=2></td><td rowspan=1 colspan=1></td></tr></table>
+
+<p>表2.9F28335引脚说明—GPIOA和外设信号</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>说明</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO0EPWM1A</td><td rowspan=1 colspan=1>5</td><td rowspan=1 colspan=1>C1</td><td rowspan=1 colspan=1>D1</td><td rowspan=1 colspan=1>通用1/O引脚0(1/O/Z）增强型PWM1输出A通道和HRPWM通道(O)</td><td rowspan=1 colspan=2>增强型PWM1输出A通道和HRPWM通道(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO1EPWM1BeCAP6MFSRB</td><td rowspan=1 colspan=1>6</td><td rowspan=1 colspan=1>D321</td><td rowspan=1 colspan=1>D2</td><td rowspan=1 colspan=3>通用1/0引脚1(1/O/Z)增强型PWM1输出B通道(O)增强型捕获1/O口6(1/O)多通道缓冲串口B(MCBSP-B)的接收帧同步(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO2EPWM2A</td><td rowspan=1 colspan=1>7</td><td rowspan=1 colspan=1>D2</td><td rowspan=1 colspan=1>D3</td><td rowspan=1 colspan=3>通用I/O引脚2(I/O/Z）增强型PWM2输出A通道和HRPWM通道（O)</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO3EPWM2BeCAP5MCLKRB</td><td rowspan=1 colspan=1>10</td><td rowspan=1 colspan=1>E4</td><td rowspan=1 colspan=1>E1</td><td rowspan=1 colspan=1>通用1/0引脚3(1/O/Z)                     U增强型PWM2输出B通道(O)增强型捕获I/O口5(1/O)多通道缓冲串口B(MCBSP-B)的接收时钟(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO4EPWM3A</td><td rowspan=1 colspan=1>11</td><td rowspan=1 colspan=1>E2</td><td rowspan=1 colspan=1>E2</td><td rowspan=1 colspan=1>通用1/O引脚4（I/O/Z）增强型PWM3输出A通道和HRPWM通道(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO5EPWM3BeCAP1MFSRA</td><td rowspan=1 colspan=1>12</td><td rowspan=1 colspan=1>E3</td><td rowspan=1 colspan=1>E3</td><td rowspan=1 colspan=1>通用I/O引脚5(I/O/Z）增强型PWM3输出B通道(O)增强型捕获1/0口1(1/O)多通道缓冲串口A(MCBSP-A)的同步接收帧(1/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO6EPWM4AMSYNCLEPWMSYNCO</td><td rowspan=1 colspan=1>13</td><td rowspan=1 colspan=1>E1</td><td rowspan=1 colspan=1>F1</td><td rowspan=1 colspan=1>通用1/O引脚6(1/O/Z）增强型PWM4输出A通道和HRPWM通道(O)外部的ePWM同步脉冲输入(I)外部的ePWM同步脉冲输出(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO7EPWM4BMCLKRAEcap2</td><td rowspan=1 colspan=1>16</td><td rowspan=1 colspan=1>F2</td><td rowspan=1 colspan=1>F2$</td><td rowspan=1 colspan=1>通用I/O引脚7(1/O/Z）增强型PWM4输出B通道(O)多通道缓冲串口A(MCBSP-A)的接收时钟(I/O)增强型捕获1/O口2(1/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO8</td><td rowspan=2 colspan=1>17</td><td rowspan=2 colspan=1></td><td rowspan=2 colspan=1>(1:)F3</td><td rowspan=2 colspan=1>通用1/O引脚6(1/O/Z）增强型PWM4输出A通道和HRPWM通道(O)增强型CAN-B发射端口(O)</td></tr><tr><td rowspan=1 colspan=1>EPWM5ACANTXB</td></tr><tr><td rowspan=1 colspan=1>ADCSOCA</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>ADC转换启动A(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO9EPWM5BSCITXDBEcap3</td><td rowspan=1 colspan=1>18</td><td rowspan=1 colspan=1>G5</td><td rowspan=1 colspan=1>G1</td><td rowspan=1 colspan=1>通用1/O引脚9(1/O/Z）增强型PWM5输出B通道(O)SCI-B发射数据（O)增强型捕获1/O口3(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO10EPWM6ACANRXB</td><td rowspan=1 colspan=1>119</td><td rowspan=1 colspan=1>G4</td><td rowspan=1 colspan=1>G2</td><td rowspan=1 colspan=1>通用1/0引脚10(1/O/Z)增强型PWM6输出A通道和HRPWM通道(O)增强型CAN-B接收端口(O)ADC转换启动B(O)</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO11EPWM6BSCIRXDBEcap4</td><td rowspan=1 colspan=1>20</td><td rowspan=1 colspan=1>G2</td><td rowspan=1 colspan=1>G3</td><td rowspan=1 colspan=1>通用I/O引脚11(1/O/Z）增强型PWM6输出B通道(O)SCI-B接收数据（O)增强型捕获1/O口4(1/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO12TZ1CANTXBMDXB</td><td rowspan=1 colspan=1>21</td><td rowspan=1 colspan=1>G3</td><td rowspan=1 colspan=1>H1</td><td rowspan=1 colspan=1>通用1/O引脚12（1/O/Z）PWM联锁错误触发1增强型CAN-B发射端口（O)多通道缓冲串口B(MCBSP-B)发射串行数据（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO13TZ2CANRXBmdrB</td><td rowspan=1 colspan=1>24</td><td rowspan=1 colspan=1>H3</td><td rowspan=1 colspan=1>H2</td><td rowspan=1 colspan=1>通用1/O引脚13(1/O/Z)PWM联锁错误触发2增强型CAN-B接收端口（O)多通道缓冲串口B(MCBSP-B)接收串数据(I)</td></tr><tr><td rowspan=1 colspan=1>GPIO14TZ3/XHOLDSCITXDBMCLKXB</td><td rowspan=1 colspan=1>25</td><td rowspan=1 colspan=1>H2</td><td rowspan=1 colspan=1>H3</td><td rowspan=1 colspan=1>通用1/O引脚14(I/O/Z）PWM联锁错误触发3或者XHOLD外部保持请求。当XINTF响应请求时，若该引脚呈现低电平，请求XINTF释放外部总线，并把所有的总线和选通端置为阻抗。在当前操作完成后总线被释放，XINTF不再有其他操作(I)SCI-B发射端口(O)多通道缓冲串口B发射时钟(1/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO15TZ4/XHOLDASCIRXDBMCLKXB</td><td rowspan=1 colspan=1>26</td><td rowspan=1 colspan=1>H4</td><td rowspan=1 colspan=1>J1</td><td rowspan=1 colspan=1>通用1/O引脚15(1/O/Z)PWM联锁错误触发4或XHOLD外部保持应答信号（1/0)SCI-B接收端口（O)多通道缓冲串口B发射帧同步(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO16SPISIMOACANTXB5(1)</td><td rowspan=1 colspan=1>27</td><td rowspan=1 colspan=1>H5</td><td rowspan=1 colspan=1>J2</td><td rowspan=1 colspan=1>通用1/0引脚16(1/O/Z)SPI主输出、辅输人(I/O)增强型CAN-B发射端口5（I）</td></tr><tr><td rowspan=1 colspan=1>GPIO17SPISOMIACANRXB6(I)</td><td rowspan=1 colspan=1>28</td><td rowspan=1 colspan=1>J1</td><td rowspan=1 colspan=1>J3</td><td rowspan=1 colspan=1>通用1/O引脚17（1/O/Z）SPI-A主输入、辅输出(I/O)增强型CAN-B接收端口6（I）</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td><td rowspan=2 colspan=1></td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO18SPICLKASCITXDBCANRXA</td><td rowspan=1 colspan=1>62</td><td rowspan=1 colspan=1>L6</td><td rowspan=1 colspan=1>N8</td><td rowspan=1 colspan=1>通用I/O引脚18（1/O/Z）SPI-A时钟输入、输出(I/O)SCI-B发射端口(O)增强型CAN-A接收(I)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO19SPISTEASCIRXDBCANTXA</td><td rowspan=1 colspan=1>63</td><td rowspan=1 colspan=1>K7</td><td rowspan=1 colspan=1>M8</td><td rowspan=1 colspan=1>通用1/O引脚19(1/O/Z）SPI-A辅助发送端口，使能输、输出(I/O)SCI-B接收端口(O)增强型CAN-A发射端口(O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO20EQEP1AMDXACANTXB</td><td rowspan=1 colspan=1>64</td><td rowspan=1 colspan=1>L7</td><td rowspan=1 colspan=1>P9</td><td rowspan=1 colspan=1>通用1/O引脚20(1/O/Z)增强型QEP1输A通道(1)多通道缓冲串口A(MCBSP-A)发射串数据（O)增强型CAN-B发射端口(O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO21EQEP1BMDRACANRXB</td><td rowspan=1 colspan=1>65</td><td rowspan=1 colspan=1>P7</td><td rowspan=1 colspan=1>N9</td><td rowspan=1 colspan=1>通用I/O引脚21(I/O/Z）增强型QEP1输B通道(I)多通道缓冲串口A(MCBSP-A)接收串行数据（O)增强型CAN-B接收端口(O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GP1O22EQEP1SMCLKXASCITXDB</td><td rowspan=1 colspan=1>66</td><td rowspan=1 colspan=1>N7</td><td rowspan=1 colspan=1>M9</td><td rowspan=1 colspan=1>通用1/O引脚22(1/O/Z）增强型QEP1选通(I/O)多通道缓冲串口A(MCBSP-A)发送时钟信号（I/O)SCI-B发射端口（O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO23EQEP1IMFSXASCIRXDB</td><td rowspan=1 colspan=1>67</td><td rowspan=1 colspan=1>M7</td><td rowspan=1 colspan=1>P10</td><td rowspan=1 colspan=2>通用I/O引脚23(1/O/Z）增强型QEP1索引(I/O)多通道缓冲串口A(MCBSP-A)发射帧同步(I/O)SCI-B接收端口(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO24ECAP1EQEP2AMDXB</td><td rowspan=1 colspan=1>681</td><td rowspan=1 colspan=1>M8</td><td rowspan=1 colspan=1>N10</td><td rowspan=1 colspan=2>通用I/O引脚24（I/O/Z）增强型捕提端口1(I/O)增强型QEP2输A通道(1)多通道缓冲串口A(MCBSP-B)发送串行数据（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO25ECAP2EQEP2BMDRB</td><td rowspan=1 colspan=1>69</td><td rowspan=1 colspan=1>N8</td><td rowspan=1 colspan=1>M10</td><td rowspan=1 colspan=2>通用I/O引脚25（1/O/Z）增强型捕捉端口2(I/O)增强型QEP2输B通道(I)          XAWA多通道缓冲串口B(MCBSP-B)接收串行数据（O)</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=2>说明         中</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO26ECAP3EQEP2IMCLKXB</td><td rowspan=1 colspan=1>72</td><td rowspan=1 colspan=1>然K86</td><td rowspan=1 colspan=1>P11用</td><td rowspan=1 colspan=2>通用1/O引脚26（1/O/Z）增强型捕捉端口3（1/O）增强型QEP2索引(I/O)             WSUY多通道缓冲串口B(MCBSP-B)发送时钟信号(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO27ECAP4EQEP2SMFSXB</td><td rowspan=1 colspan=1>73</td><td rowspan=1 colspan=1>L9</td><td rowspan=1 colspan=1>N11</td><td rowspan=1 colspan=2>通用1/O引脚27（1/O/Z）增强型捕捉端口4(1/O)增强型QEP2选通(1/O)多通道缓冲串口B(MCBSP-B)发射帧同步(I/O)</td></tr><tr><td rowspan=1 colspan=1>GPIO28SCIRXDAXZCS6</td><td rowspan=1 colspan=1>141</td><td rowspan=1 colspan=1>E10</td><td rowspan=1 colspan=1>D10</td><td rowspan=1 colspan=1>通用1/O引脚28(1/O/Z)SCI接收数据A外部接口区域6的选</td><td rowspan=1 colspan=1>61</td></tr><tr><td rowspan=1 colspan=1>GPIO29SCITXDAXA19</td><td rowspan=1 colspan=1>2</td><td rowspan=1 colspan=1>C2</td><td rowspan=1 colspan=1>C1</td><td rowspan=1 colspan=1>通用I/O引脚29(1/O/Z）SCI发送数据（O)外部接口地址线19(O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=2 colspan=1>GPIO30CANRXAXA18</td><td rowspan=2 colspan=1>1</td><td rowspan=2 colspan=1>B2</td><td rowspan=2 colspan=1>路C2fmt</td><td rowspan=2 colspan=1>通用1/O引脚30（1/O/Z）增强型CAN-A接收端口外部接口地址线18(O）</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>1K01</td></tr><tr><td rowspan=1 colspan=1>GPIO31CANTXAXA17</td><td rowspan=1 colspan=1>176</td><td rowspan=1 colspan=1>A2</td><td rowspan=1 colspan=1>街B2</td><td rowspan=1 colspan=1>通用1/0引脚31(1/O/Z)增强型CAN-A发送端口外部接口地址线17(O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=3 colspan=1>GPIO32SDAAEPWMSYNCIADCSOCAO</td><td rowspan=3 colspan=1>74</td><td rowspan=1 colspan=1>期！</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>通用I/O引脚32(I/O/Z）</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=2 colspan=1>N9</td><td rowspan=2 colspan=1>M11国国</td><td rowspan=2 colspan=1>I²C的数据时钟开漏双向口(I/OD)增强型PWM外部同步脉冲输入(O)ADC启动转换A(I/O)</td><td rowspan=1 colspan=1>H</td></tr><tr><td rowspan=1 colspan=1>M1</td></tr><tr><td rowspan=3 colspan=1>GPIO33SCLAEPWMSYNCOADCSOCBO</td><td rowspan=3 colspan=1>75</td><td rowspan=3 colspan=1>0P9</td><td rowspan=3 colspan=1>世西P12</td><td rowspan=2 colspan=1>通用1/O引脚33（1/O/Z）1²C的时钟开漏双向口(I/OD)增强型PWM外部同步脉冲输出（O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>44</td></tr><tr><td rowspan=1 colspan=1>ADC启动转换B(I/O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO34ECAP1XREADY</td><td rowspan=1 colspan=1>142</td><td rowspan=1 colspan=1>D10</td><td rowspan=1 colspan=1>A9</td><td rowspan=1 colspan=1>通用1/O引脚34(1/O/Z）增强型捕捉端口1(1/O)外部接口就绪信号</td><td rowspan=1 colspan=1></td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO35SCITXDAXR/W</td><td rowspan=1 colspan=1>148</td><td rowspan=1 colspan=1>A9</td><td rowspan=1 colspan=1>B9</td><td rowspan=1 colspan=1>通用1/O引脚35（1/O/Z）SCI-A发送数据端口(O)外部接口的读/非写选通</td></tr><tr><td rowspan=1 colspan=1>GPIO36SCIRXDAXZCS0</td><td rowspan=1 colspan=1>145</td><td rowspan=1 colspan=1>C10件加</td><td rowspan=1 colspan=1>C9</td><td rowspan=1 colspan=1>通用I/O引脚36（I/O/Z）SCI-A接收数据端口（I)外部接口区域0的片选(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO37ECAP2XZCS7</td><td rowspan=1 colspan=1>150</td><td rowspan=1 colspan=1>D9</td><td rowspan=1 colspan=1>恒B8</td><td rowspan=1 colspan=1>通用I/O引脚37(I/O/Z）增强型捕提端口2(1/O)外部接口区域7的片选(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO38XWEO</td><td rowspan=1 colspan=1>137</td><td rowspan=1 colspan=1>D11</td><td rowspan=1 colspan=1>C10</td><td rowspan=1 colspan=1>通用1/O引脚38（I/O/Z）外部接口写使能0（O）</td></tr><tr><td rowspan=1 colspan=1>GPIO39XA16</td><td rowspan=1 colspan=1>175</td><td rowspan=1 colspan=1>B3</td><td rowspan=1 colspan=1>C3</td><td rowspan=1 colspan=1>通用1/O引脚39（1/O/Z）外部接口地址线16（O）</td></tr><tr><td rowspan=1 colspan=1>GPIO40XA0/XWE1</td><td rowspan=1 colspan=1>151</td><td rowspan=1 colspan=1>D8</td><td rowspan=1 colspan=1>C8</td><td rowspan=1 colspan=1>通用I/O引脚40（1/O/Z）外部接口地址线0(O)/外部接口写使能1(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO41XA1</td><td rowspan=1 colspan=1>152</td><td rowspan=1 colspan=1>A8</td><td rowspan=1 colspan=1>A7</td><td rowspan=1 colspan=1>通用1/0引脚41(1/O/Z)外部接口地址线1(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO42XA2</td><td rowspan=1 colspan=1>153</td><td rowspan=1 colspan=1>B8</td><td rowspan=1 colspan=1>普B7</td><td rowspan=1 colspan=1>通用I/O引脚42(1/O/Z）外部接口地址线2(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO43XA3</td><td rowspan=1 colspan=1>156</td><td rowspan=1 colspan=1>B7品</td><td rowspan=1 colspan=1>C7</td><td rowspan=1 colspan=1>通用1/0引脚43(1/O/Z)外部接口地址线3(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO44XA4</td><td rowspan=1 colspan=1>1157人</td><td rowspan=1 colspan=1>A7</td><td rowspan=1 colspan=1>A6</td><td rowspan=1 colspan=1>通用1/O引脚44（1/O/Z）外部接口地址线4(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO45XA5</td><td rowspan=1 colspan=1>158</td><td rowspan=1 colspan=1>D7</td><td rowspan=1 colspan=1>B6</td><td rowspan=1 colspan=1>通用1/O引脚45(1/O/Z)外部接口地址线5(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO46XA6</td><td rowspan=1 colspan=1>161</td><td rowspan=1 colspan=1>B6</td><td rowspan=1 colspan=1>C6</td><td rowspan=1 colspan=1>通用1/O引脚46(1/O/Z)外部接口地址线6(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO47XA7</td><td rowspan=1 colspan=1>162</td><td rowspan=1 colspan=1>A6</td><td rowspan=1 colspan=1>D6</td><td rowspan=1 colspan=1>通用1/0引脚47(1/O/Z）外部接口地址线7(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO48ECAP5XD31</td><td rowspan=1 colspan=1>88</td><td rowspan=1 colspan=1>P13</td><td rowspan=1 colspan=1>L14</td><td rowspan=1 colspan=1>通用1/O引脚48(1/O/Z）增强型捕捉端口5(1/O)外部接口数据线31(O)</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td><td rowspan=2 colspan=1>章  3</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO49ECAP6XD30</td><td rowspan=1 colspan=1>89</td><td rowspan=1 colspan=1>N13点</td><td rowspan=1 colspan=1>U:L13</td><td rowspan=1 colspan=1>通用1/O引脚49（1/O/Z）增强型捕捉端口6(1/O)外部接口数据线30（O)</td><td rowspan=1 colspan=1>082.17</td></tr><tr><td rowspan=1 colspan=1>GPIO50EQEP1AXD29</td><td rowspan=1 colspan=1>90</td><td rowspan=1 colspan=1>P14</td><td rowspan=1 colspan=1>L12</td><td rowspan=1 colspan=1>通用1/O引脚50(1/O/Z)增强型QEP1输入端口A(I)外部接口数据线29(0)</td><td rowspan=1 colspan=1>F</td></tr><tr><td rowspan=1 colspan=1>GPIO51EQEP1BXD28</td><td rowspan=1 colspan=1>91</td><td rowspan=1 colspan=1>M132</td><td rowspan=1 colspan=1>K14</td><td rowspan=1 colspan=1>通用1/O引脚51(1/O/Z）增强型QEP2输端口B(I)外部接口数据线28(0)</td><td rowspan=1 colspan=1>X9</td></tr><tr><td rowspan=1 colspan=1>GPIO52EQEP1SXD27</td><td rowspan=1 colspan=1>94</td><td rowspan=1 colspan=1>M14</td><td rowspan=1 colspan=1>K13</td><td rowspan=1 colspan=1>通用1/O引脚52(1/O/Z）增强型QEP1选通(I)外部接口数据线27（0）</td><td rowspan=1 colspan=1>2</td></tr><tr><td rowspan=1 colspan=1>GPIO53EQEP1IXD26</td><td rowspan=1 colspan=1>95</td><td rowspan=1 colspan=1>L12</td><td rowspan=1 colspan=1>K12</td><td rowspan=1 colspan=1>通用1/O引脚53(I/O/Z）增强型QEP1索引(1)外部接口数据线26（0）</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO54SPISIMOAXD25</td><td rowspan=1 colspan=1>96</td><td rowspan=1 colspan=1>L13</td><td rowspan=1 colspan=1>11J14</td><td rowspan=1 colspan=1>通用1/O引脚54（1/O/Z）SPI-A主输入、从输出(I/O)外部接口数据线25（O)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO55SPISOMIAXD24</td><td rowspan=1 colspan=1>97</td><td rowspan=1 colspan=1>L14民</td><td rowspan=1 colspan=1>J13味鼎</td><td rowspan=1 colspan=1>通用1/O引脚55（I/O/Z）SPI-A主输出、从输入(I/O)外部接口数据线24(0)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO56SPICLKAXD23</td><td rowspan=1 colspan=1>98</td><td rowspan=1 colspan=1>K11</td><td rowspan=1 colspan=1>J1210</td><td rowspan=1 colspan=1>通用1/O引脚56(1/O/Z）SPI-A时钟(I/O)外部接口数据线23(0)</td><td rowspan=1 colspan=1></td></tr><tr><td rowspan=1 colspan=1>GPIO57SPISTEAXD22</td><td rowspan=1 colspan=1>99</td><td rowspan=1 colspan=1>K13</td><td rowspan=1 colspan=1>i=1H13a1:</td><td rowspan=1 colspan=2>通用1/O引脚57（1/O/Z）SPI-A从发射使能(I/O)外部接口数据线22（0）                0T2</td></tr><tr><td rowspan=1 colspan=1>GPIO58MCLKRAXD21</td><td rowspan=1 colspan=1>100</td><td rowspan=1 colspan=1>K12lua,L</td><td rowspan=1 colspan=1>H12国临</td><td rowspan=1 colspan=2>通用1/O引脚58（I/O/Z）多通道缓冲串口A(MCBSP-A)接收时钟(I/O)外部接口数据线21(0)               </td></tr><tr><td rowspan=1 colspan=1>GPIO59MFSRAXD20</td><td rowspan=1 colspan=1>110</td><td rowspan=1 colspan=1>H14</td><td rowspan=1 colspan=1>H11</td><td rowspan=1 colspan=2>通用1/O引脚59（1/O/Z）多通道缓冲串口A(MCBSP-A)接收帧同步(1/O)外部接口数据线20（0)                </td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=3>引脚编号</td><td rowspan=2 colspan=1>说明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO60MCLKRBXD19</td><td rowspan=1 colspan=1>111</td><td rowspan=1 colspan=1>G14</td><td rowspan=1 colspan=1>G12H</td><td rowspan=1 colspan=1>通用1/0引脚60(1/O/Z）多通道缓冲串口B(MCBSP-B)接收时钟（I/O)外部接口数据线19(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO61MFSRBXD18</td><td rowspan=1 colspan=1>112</td><td rowspan=1 colspan=1>G1225</td><td rowspan=1 colspan=1>F14</td><td rowspan=1 colspan=1>通用1/O引脚61(1/O/Z）多通道缓冲串口B(MCBSP-B)接收帧同步(I/O)外部接口数据线18(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO62SCIRXDCXD17</td><td rowspan=1 colspan=1>113</td><td rowspan=1 colspan=1>G13</td><td rowspan=1 colspan=1>F13</td><td rowspan=1 colspan=1>通用1/O引脚62(1/O/Z）SCI-C接收数据端口（O）外部接口数据线0(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO63SCITXDCXD16</td><td rowspan=1 colspan=1>114</td><td rowspan=1 colspan=1>G11</td><td rowspan=1 colspan=1>F12</td><td rowspan=1 colspan=1>通用1/0引脚63（1/O/Z）SCI-C发送数据端口(O)外部接口数据线17(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO64XD15</td><td rowspan=1 colspan=1>115</td><td rowspan=1 colspan=1>G10</td><td rowspan=1 colspan=1>E14</td><td rowspan=1 colspan=1>通用1/0引脚64(1/O/Z）外部接口数据线15(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO65XD14</td><td rowspan=1 colspan=1>116</td><td rowspan=1 colspan=1>F14</td><td rowspan=1 colspan=1>E13</td><td rowspan=1 colspan=1>通用I/O引脚65（1/O/Z）外部接口数据线14（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO66XD13</td><td rowspan=1 colspan=1>119</td><td rowspan=1 colspan=1>69F11</td><td rowspan=1 colspan=1>D12</td><td rowspan=1 colspan=1>通用1/O引脚66（1/O/Z）外部接口数据线13(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO67XD12</td><td rowspan=1 colspan=1>122</td><td rowspan=1 colspan=1>E13</td><td rowspan=1 colspan=1>D14</td><td rowspan=1 colspan=1>通用1/0引脚67(1/O/Z）外部接口数据线12(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO68XD11</td><td rowspan=1 colspan=1>123</td><td rowspan=1 colspan=1>E111</td><td rowspan=1 colspan=1>D13</td><td rowspan=1 colspan=1>通用1/O引脚68(1/O/Z）外部接口数据线11(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO69XD10</td><td rowspan=1 colspan=1>124</td><td rowspan=1 colspan=1>F10</td><td rowspan=1 colspan=1>D12</td><td rowspan=1 colspan=1>通用1/0引脚69(1/O/Z）外部接口数据线10(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO70XD9</td><td rowspan=1 colspan=1>127</td><td rowspan=1 colspan=1>D12中满财</td><td rowspan=1 colspan=1>C14</td><td rowspan=1 colspan=1>通用1/0引脚70(1/O/Z）外部接口数据线9(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO71XD8</td><td rowspan=1 colspan=1>128a</td><td rowspan=1 colspan=1>C14</td><td rowspan=1 colspan=1>C13</td><td rowspan=1 colspan=1>通用1/0引脚71(1/O/Z)外部接口数据线8(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO72XD7</td><td rowspan=1 colspan=1>129</td><td rowspan=1 colspan=1>器B14</td><td rowspan=1 colspan=1>B13</td><td rowspan=1 colspan=1>通用1/O引脚72(1/O/Z）外部接口数据线7(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO73XD6</td><td rowspan=1 colspan=1>130</td><td rowspan=1 colspan=1>C12</td><td rowspan=1 colspan=1>A12</td><td rowspan=1 colspan=1>通用1/O引脚73(1/O/Z）外部接口数据线6(0)</td></tr></table>
+
+<p>续表2.9</p>
+<table><tr><td rowspan=2 colspan=1>名称</td><td rowspan=1 colspan=2>引脚编号</td><td rowspan=1 colspan=1></td><td rowspan=2 colspan=1>说 明</td></tr><tr><td rowspan=1 colspan=1>PGF/PTP</td><td rowspan=1 colspan=1>ZHH/BALL</td><td rowspan=1 colspan=1>ZHH/BALL</td></tr><tr><td rowspan=1 colspan=1>GPIO74XD5</td><td rowspan=1 colspan=1>131</td><td rowspan=1 colspan=1>C13</td><td rowspan=1 colspan=1>B12</td><td rowspan=1 colspan=1>通用1/O引脚74（1/O/Z）外部接口数据线5（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO75XD4</td><td rowspan=1 colspan=1>132</td><td rowspan=1 colspan=1>A14</td><td rowspan=1 colspan=1>C12</td><td rowspan=1 colspan=1>通用1/0引脚75（1/O/Z）外部接口数据线4(0)</td></tr><tr><td rowspan=1 colspan=1>GPIO76XD3</td><td rowspan=1 colspan=1>133</td><td rowspan=1 colspan=1>B13</td><td rowspan=1 colspan=1>A11</td><td rowspan=1 colspan=1>通用1/0引脚76（1/O/Z）外部接口数据线3（O）主培器味</td></tr><tr><td rowspan=1 colspan=1>GPIO77XD2</td><td rowspan=1 colspan=1>134</td><td rowspan=1 colspan=1>A13</td><td rowspan=1 colspan=1>B11</td><td rowspan=1 colspan=1>通用1/O引脚77(1/O/Z）外部接口数据线2(O）</td></tr><tr><td rowspan=1 colspan=1>GPIO78XD1</td><td rowspan=1 colspan=1>135</td><td rowspan=1 colspan=1>B12</td><td rowspan=1 colspan=1>C11</td><td rowspan=1 colspan=1>通用1/O引脚78（1/O/Z）外部接口数据线1（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO79XDO</td><td rowspan=1 colspan=1>136</td><td rowspan=1 colspan=1>A12</td><td rowspan=1 colspan=1>B10</td><td rowspan=1 colspan=1>通用1/O引脚79(1/O/Z）外部接口数据线0(O)</td></tr><tr><td rowspan=1 colspan=1>GPIO80XA8</td><td rowspan=1 colspan=1>163</td><td rowspan=1 colspan=1>C6</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>通用1/O引脚80(1/O/Z）外部接口地址线8(0）</td></tr><tr><td rowspan=1 colspan=1>GPIO81XA9</td><td rowspan=1 colspan=1>164</td><td rowspan=1 colspan=1>E6</td><td rowspan=1 colspan=1>B5</td><td rowspan=1 colspan=1>通用I/O引脚81(I/O/Z）外部接口地址线9（O）</td></tr><tr><td rowspan=1 colspan=1>GPIO82XA10</td><td rowspan=1 colspan=1>165</td><td rowspan=1 colspan=1></td><td rowspan=1 colspan=1>C5</td><td rowspan=1 colspan=1>通用I/O引脚82（1/O/Z）外部接口地址线10（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO83XA11</td><td rowspan=1 colspan=1>168</td><td rowspan=1 colspan=1>D5</td><td rowspan=1 colspan=1>A4</td><td rowspan=1 colspan=1>通用I/O引脚83（1/O/Z）外部接口地址线11（0）</td></tr><tr><td rowspan=1 colspan=1>GPIO84XA12</td><td rowspan=1 colspan=1>T0X169.1</td><td rowspan=1 colspan=1>E5</td><td rowspan=1 colspan=1>B4OJV</td><td rowspan=1 colspan=1>通用1/0引脚84（/O/Z）外部接口地址线12（O)</td></tr><tr><td rowspan=1 colspan=1>GPIO85XA13</td><td rowspan=1 colspan=1>172</td><td rowspan=1 colspan=1>C4</td><td rowspan=1 colspan=1>C4</td><td rowspan=1 colspan=1>通用1/O引脚85（1/O/Z）外部接口地址线13（O）</td></tr><tr><td rowspan=1 colspan=1>GPIO86XA14</td><td rowspan=1 colspan=1>173</td><td rowspan=1 colspan=1>D4</td><td rowspan=1 colspan=1>A3</td><td rowspan=1 colspan=1>通用1/0引脚86（1/O/Z）外部接口地址线14（O）</td></tr><tr><td rowspan=1 colspan=1>GPIO87XA15</td><td rowspan=1 colspan=1>174</td><td rowspan=1 colspan=1>A3</td><td rowspan=1 colspan=1>B3</td><td rowspan=1 colspan=1>通用1/0引脚87（1/O/Z）外部接口地址线15(0）</td></tr><tr><td rowspan=1 colspan=1>XRD</td><td rowspan=1 colspan=1>149</td><td rowspan=1 colspan=1>B9</td><td rowspan=1 colspan=1>A8</td><td rowspan=1 colspan=1>外部接口读使能</td></tr></table>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+    
+  </body>
+</html>
